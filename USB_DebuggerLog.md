@@ -14,5 +14,5 @@ This task is divided into 3 parts
 5. Click on **USART3_RX** and set mode to **Circular** and make sure, that **Memory** chceck box is checked
 6. Set pin **PD9 to USART_RX** and  **PD8 to USART_TX**
 7. Set pins **PB0, PB7, PB14 as GPIO_Output"**
-8. Set pin **PC13 as GPIO_Input** and configure it as **Pull-up**
+8. Set pin **PC13 as GPIO_Input** and configure it as **Pull-down**
 9. Generate code
