@@ -6,3 +6,11 @@ This task is divided into 3 parts
 1. Sending data thru serial port
 2. Receiving data thru serial port and turn ON/OFF green led diode (LD1)
 3. Turning ON/OFF all 3 leds with one commant with serial port comunication 
+
+## Setup UART in CubeMX
+1. Set USART3 comunication to **Asynchronous**
+2. In NVIC settings enable **USART3 global interrupt**
+3. In DMA settings click **Add** and add **USART3_RX**
+5. Click on **USART3_RX** and set mode to **Circular** and make sure, that **Memory** chceck box is checked
+6. Set pin **PD9 to USART_RX** and  **PD8 to USART_TX**
+7. Generate code
