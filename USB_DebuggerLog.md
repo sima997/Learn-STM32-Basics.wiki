@@ -55,7 +55,8 @@ and your ```while(1)``` will be this.
 ```
 This code takes first element of input buffer (C language couts fron 0 :)) and compares it with if statement condition.  
 
-## 3. Turning ON/OFF all 3 leds with one command with serial port comunication##
+## 3. Turning ON/OFF all 3 leds with one command with serial port comunication
+
 This is challenge for you. You need to create program, that takes input from serial port and turn ON/OFF 3 leds of Nucleo board. For example: I want to turn on blue and green leds and red led off. You need to figure out all possible states and assign different number to different states, for example (green,blue) ON and (red) OFF == 10, so if you send number 10 to serial port blue and green leds will be ON.  
 This could be done in severals ways (switch cas, if statement, etc.)  
 
