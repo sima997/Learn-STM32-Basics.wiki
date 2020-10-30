@@ -1,0 +1,1 @@
+This task is about using UART comunication on Nucleo F767ZI board. In this example i´ve used USART3 which could be connected to usb on debugger side.
