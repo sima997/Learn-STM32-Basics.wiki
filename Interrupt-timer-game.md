@@ -16,7 +16,11 @@ Task has 2 parts.
 7. Activate Timer **TIM14** with these parameters: _Prescaler_ = **4800-1**, _Counter mode_ **Up**, _Counter period_ **65536-1**, _Internal clock division_ **no division**, _auto-reload period_ **disable** . Let the **Chanel 1 Disabled**. This setup will produce 1 tick every 1ms.
 
 # 1. Delay measure
-
+Include necessary libraries
+```C
+#include <math.h>
+#include <string.h>
+```
 Set variables
 
  ```C
