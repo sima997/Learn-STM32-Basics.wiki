@@ -27,7 +27,7 @@ Inside main, but above while(1) type this code. This function starts both timers
  HAL_TIM_PWM_Start(&htim4,TIM_CHANNEL_2);
 
  ```
-#Change duty cycle of timers
+# Change duty cycle of timers
 
 To change PWM duty cycle is necessary write directly to coresponding timer register as shown below. Max duty cycle (100%) corresponds to **pulse** settings in Timers. In this case 100 correspond to 100% and 0 to 0%.
 
@@ -47,7 +47,7 @@ htim4.Instance->CCR2 = 90;
 htim3.Instance->CCR3 = 20;
 HAL_Delay(5000);
 ```
-#Brightness of blue led with _for_, brightness of green led with user button
+# Brightness of blue led with _for_, brightness of green led with user button
 
 Make variable for duty cycle.
 
