@@ -18,7 +18,7 @@ Pwm frequency is estimated from main clock frequency HCLK, prescaler and counter
 
 PWM_freq = HCLK/(psc*cp) = 32MHz/(32*100)= 10 kHz PWM signal.
 
-#Start timer
+# Start timer
 
 Inside main, but above while(1) type this code. This function starts both timers on selected channels.
 
