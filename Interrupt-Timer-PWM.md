@@ -11,3 +11,42 @@ Clock setup for this task is very important!!!
 6. Do same for **TIM4 Channel2**.
 7. Set pin **PC13 as GPIO_EXTI13**. This enables the external interrupt, which is triggered by the blue user BTN.
 8. In **System Core -> NVIC** find line **EXTI line[15:10] interrupts** and **enable it.**
+
+# PWM frequency
+
+Pwm frequency is estimated from main clock frequency HCLK, prescaler and counter period with equation:
+
+PWM_freq = HCLK/(psc*cp) = 32MHz/(32*100)= 10 kHz PWM signal.
+
+#Start timer
+
+Inside main, but above while(1) type this code. This function starts both timers on selected channels.
+
+ ```C
+ HAL_TIM_PWM_Start(&htim3,TIM_CHANNEL_3);
+ HAL_TIM_PWM_Start(&htim4,TIM_CHANNEL_2);
+
+ ```
+#Change duty cycle of timers
+
+To change PWM duty cycle is necessary write directly to coresponding timer register as shown below. Max duty cycle (100%) corresponds to **pulse** settings in Timers. In this case 100 correspond to 100% and 0 to 0%.
+
+```C
+htim4.Instance->CCR2 = 10;
+htim3.Instance->CCR3 = 90;
+```
+This code changes duty cycle of TIM4_CH2 to 10% and TIM3_CH3 to 90%.
+
+For example change brightnes periodicaly every 5 seconds.
+
+```C
+htim4.Instance->CCR2 = 10;
+htim3.Instance->CCR3 = 90;
+HAL_Delay(5000);
+htim4.Instance->CCR2 = 90;
+htim3.Instance->CCR3 = 20;
+HAL_Delay(5000);
+```
+
+
+
