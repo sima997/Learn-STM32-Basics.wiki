@@ -14,7 +14,7 @@ Clock setup for this task is very important!!!
 
 # PWM frequency
 
-Pwm frequency is estimated from main clock frequency HCLK, prescaler and counter period with equation:
+Pwm frequency is estimated from the main clock frequency HCLK, prescaler and counter period with equation:
 
 PWM_freq = HCLK/(psc*cp) = 32MHz/(32*100)= 10 kHz PWM signal.
 
@@ -29,7 +29,7 @@ Inside main, but above while(1) type this code. This function starts both timers
  ```
 # Change duty cycle of timers
 
-To change PWM duty cycle is necessary write directly to coresponding timer register as shown below. Max duty cycle (100%) corresponds to **pulse** settings in Timers. In this case 100 correspond to 100% and 0 to 0%.
+To change PWM duty cycle it is necessary to write directly to the coresponding timer register as shown below. Max duty cycle (100%) corresponds to **pulse** settings in Timers. In this case 100 correspond to 100% and 0 to 0%.
 
 ```C
 htim4.Instance->CCR2 = 10;
@@ -37,7 +37,7 @@ htim3.Instance->CCR3 = 90;
 ```
 This code changes duty cycle of TIM4_CH2 to 10% and TIM3_CH3 to 90%.
 
-For example change brightnes periodicaly every 5 seconds.
+For example change the brightnes periodicaly every 5 seconds.
 
 ```C
 htim4.Instance->CCR2 = 10;
@@ -49,14 +49,14 @@ HAL_Delay(5000);
 ```
 # Brightness of blue led with _for_, brightness of green led with user button
 
-Make variable for duty cycle.
+Make a variable for the duty cycle.
 
 ```C
 int duty_cycle = 0;
 
 ````
 
-Set for cycle to count up from 0 to 100 with reset statement.
+Set a for cycle to count up from 0 to 100 with a reset statement.
 
 ```C
 for(int i =0;i<100;i++){
@@ -66,7 +66,7 @@ for(int i =0;i<100;i++){
   if(i>=100) i=0;
 }
 ```
-To change value of variable **duty_cycle** use interrupt function triggered by pin PC_13 (user blue BTN).
+To change the value of the variable **duty_cycle** use an interrupt function triggered by pin PC_13 (user blue BTN).
 
 ```C
 /* USER CODE BEGIN 4 */
