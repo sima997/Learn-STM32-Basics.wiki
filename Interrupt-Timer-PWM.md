@@ -47,6 +47,51 @@ htim4.Instance->CCR2 = 90;
 htim3.Instance->CCR3 = 20;
 HAL_Delay(5000);
 ```
+#Brightness of blue led with _for_, brightness of green led with user button
 
+Make variable for duty cycle.
+
+```C
+int duty_cycle = 0;
+
+````
+
+Set for cycle to count up from 0 to 100 with reset statement.
+
+```C
+for(int i =0;i<100;i++){
+ htim4.Instance ->CCR2 = i;
+  htim3.Instance->CCR3 = duty_cycle;
+  HAL_Delay(50);
+  if(i>=100) i=0;
+}
+```
+To change value of variable **duty_cycle** use interrupt function triggered by pin PC_13 (user blue BTN).
+
+```C
+/* USER CODE BEGIN 4 */
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+  /* Prevent unused argument(s) compilation warning */
+  UNUSED(GPIO_Pin);
+
+  /* NOTE: This function Should not be modified, when the callback is needed,
+           the HAL_GPIO_EXTI_Callback could be implemented in the user file
+
+   */
+
+	  duty_cycle = duty_cycle+5;
+	  if(duty_cycle >= 100){
+		  duty_cycle = 0;
+
+	  for(int i = 0;i<10000;i++); //interrupt delay
+  }
+
+
+
+}
+/* USER CODE END 4 */
+
+```
 
 
